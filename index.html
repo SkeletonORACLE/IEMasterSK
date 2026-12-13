@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skeleton</title><link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/EMaster/refs/heads/main/EMaster.png"><link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet"><style>
+
+
+/*
+==================================================
+ESTRUCTURA VISUAL
+==================================================
+*/
+
+html {
+  min-height: 100%;
+  background-color: #333333;
+  color: #000000;
+  color-scheme: light;
+
+  transition:
+    background-color 1.5s ease-in-out,
+    color 1.5s ease-in-out;
+}
+
+body {
+  font-family: 'Product Sans', sans-serif;
+  padding: 20px;
+  color: inherit;
+  padding-top: 50px;
+  transition: color 1.5s ease-in-out;
+}
+
+html.modo-oscuro {
+  color: #ffffff;
+  color-scheme: dark;
+}
+
+html.modo-claro {
+  color: #000000;
+  color-scheme: light;
+}
+
+#controlTema {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+:root {
+    --glass-switch-on: #2196f3;
+}
+
+.textoTema {
+    text-align: center;
+    font-size: 11px;
+    font-family: 'Product Sans', sans-serif;
+    color: inherit;
+    margin-top: 5px;
+    opacity: 0.75;
+}
+
+
+/*
+==================================================
+TÍTULO
+==================================================
+*/
+
+h2 {
+
+    margin-bottom:
+        0px;
+
+    text-align:
+        center;
+
+}
+
+
+/*
+==================================================
+FORMULARIO
+==================================================
+*/
+
+.formulario {
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 20px auto 25px auto;
+
+}
+
+
+.campo {
+
+    position:
+        relative;
+
+    margin-bottom:
+        12px;
+
+}
+
+
+.campo label {
+
+    display:
+        block;
+
+    font-size:
+        12px;
+
+    margin-bottom:
+        5px;
+
+}
+
+
+/*
+==================================================
+CAMPOS LIQUID GLASS
+==================================================
+*/
+
+.campo input {
+
+    width: 100%;
+
+    min-height: 43px;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 11px;
+
+    padding: 10px 12px;
+
+    background: rgba(24,38,57,.45);
+
+    color: var(--text, #fff);
+
+    font-family: 'Product Sans', sans-serif;
+
+    font-size: 14px;
+
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 4px 12px rgba(0,0,0,.12);
+
+    outline: none;
+
+    transition:
+        background .25s,
+        border-color .25s,
+        box-shadow .25s;
+
+    box-sizing: border-box;
+
+}
+
+.campo input:hover {
+
+    border-color: rgba(255,255,255,.22);
+
+}
+
+.campo input:focus {
+
+    border-color: rgba(130,190,255,.55);
+
+    background: rgba(35,55,80,.58);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.10),
+        0 0 0 3px rgba(100,160,255,.10),
+        0 5px 18px rgba(0,0,0,.15);
+
+}
+
+.campo input::placeholder {
+
+    color: rgba(255,255,255,.45);
+
+}
+
+.campo input[type="date"],
+.campo input[type="time"] {
+
+    color-scheme: dark;
+
+}
+
+
+/*
+==================================================
+DESPLEGABLE LIQUID GLASS
+==================================================
+*/
+
+#sugerencias {
+
+    display: none;
+
+    position: relative;
+
+    background: rgba(20,34,52,.72);
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    margin-top: 5px;
+
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(255,255,255,.07);
+
+    z-index: 100;
+
+}
+
+.sugerencia {
+
+    padding: 12px;
+
+    cursor: pointer;
+
+    background: transparent;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+    text-align: left;
+
+    transition:
+        background .2s ease;
+
+}
+
+.sugerencia:last-child {
+
+    border-bottom: none;
+
+}
+
+.sugerencia:hover {
+
+    background: rgba(100,160,255,.14);
+
+}
+
+.sugerencia-nombre {
+
+    font-size: 14px;
+
+    color: rgba(255,255,255,.95);
+
+}
+
+.sugerencia-info {
+
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: rgba(255,255,255,.55);
+
+}
+
+
+/*
+==================================================
+BOTÓN
+==================================================
+*/
+
+#calcular {
+
+    width:
+        100%;
+
+    height:
+        40px;
+
+    border:
+        none;
+
+    border-radius:
+        8px;
+
+    background:
+        #222;
+
+    color:
+        white;
+
+    font-family:
+        'Product Sans',
+        sans-serif;
+
+    font-size:
+        14px;
+
+    cursor:
+        pointer;
+
+}
+
+
+#calcular:hover {
+
+    background:
+        #333;
+
+}
+
+
+#calcular:disabled {
+
+    opacity:
+        0.5;
+
+    cursor:
+        default;
+
+}
+
+
+/*
+==================================================
+ESTADO
+==================================================
+*/
+
+#estado {
+
+    min-height: 18px;
+    margin-top: 7px;
+    font-size: 11px;
+    text-align: center;
+
+    color: #777;
+
+}
+
+
+/* CALCULANDO */
+
+#estado.calculando {
+
+    color: blue;
+
+}
+
+
+/* CÁLCULO FINALIZADO */
+
+#estado.exito {
+
+    color: green;
+
+}
+
+
+/* ERROR */
+
+#estado.error-estado {
+
+    color: red;
+
+}
+
+
+/*
+==================================================
+CÍRCULO
+==================================================
+*/
+
+#circulo-aspecto {
+
+    width:
+        30px;
+
+    height:
+        30px;
+
+    border-radius:
+        50%;
+
+    background-color:
+        grey;
+
+    transition:
+        background-color 0.5s ease;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-weight:
+        bold;
+
+    color:
+        white;
+
+    position:
+        relative;
+        
+        margin: 20px auto;
+
+}
+
+
+/*
+==================================================
+CARGA
+==================================================
+*/
+
+.loading {
+
+    animation:
+        pulse 1s infinite;
+
+}
+
+
+@keyframes pulse {
+
+    0% {
+
+        opacity:
+            0.5;
+
+    }
+
+    50% {
+
+        opacity:
+            1;
+
+    }
+
+    100% {
+
+        opacity:
+            0.5;
+
+    }
+
+}
+
+
+/*
+==================================================
+ERROR
+==================================================
+*/
+
+.error {
+
+    background-color:
+        #555 !important;
+
+    animation:
+        none;
+
+    position:
+        relative;
+
+}
+
+
+.error::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    left:
+        50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width:
+        20px;
+
+    height:
+        20px;
+
+    background-image:
+
+        url(
+            'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><line x1="4" y1="4" x2="20" y2="20" stroke="white" stroke-width="2"/><line x1="20" y1="4" x2="4" y2="20" stroke="white" stroke-width="2"/></svg>'
+        );
+
+    background-size:
+        contain;
+
+    background-repeat:
+        no-repeat;
+
+}
+
+
+/*
+==================================================
+TEXTO
+==================================================
+*/
+
+h6 {
+
+    text-align:
+        justify;
+
+}
+
+/*
+==================================================
+GLASS BUTTON — E-MASTER INDIVIDUAL
+==================================================
+*/
+
+glass-button {
+
+    border-radius: 999px !important;
+
+    overflow: hidden !important;
+
+    background: #333 !important;
+
+    color: white !important;
+
+    border: 1px solid #333 !important;
+
+    outline: none !important;
+
+    box-shadow:
+
+        inset 0 1px 0
+        #333,
+
+
+
+}
+
+glass-button{
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* AD */
+
+    .mini-browser {
+      width: 300px;
+      height: 250px;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+
+    .mini-browser iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    
+
+.contenedor-script {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor-script summary {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    list-style-position: inside;
+    padding: 10px;
+    color: gray;
+}
+
+.contenedor-script summary::marker {
+    color: gray;
+}
+
+.contenedor-script summary::after {
+    content: "Ocultar publicidad";
+}
+
+.contenedor-script:not([open]) summary::after {
+    content: "Mostrar publicidad";
+}
+
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ad */
+</style><style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root">
+    
+        <div id="controlTema">
+  <glass-switch id="interruptorTema"></glass-switch>
+    <div class="textoTema"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:63px;height:9px;"></span></span></div>
+</div>
+    
+    <h2><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:485px;height:20px;"></span></span></h2>
+
+<h6><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:1225px;height:9px;"></span><br><span class="ts-sk-line" style="width:1225px;height:9px;"></span><br><span class="ts-sk-line" style="width:1225px;height:9px;"></span><br><span class="ts-sk-line" style="width:1225px;height:9px;"></span><br><span class="ts-sk-line" style="width:696px;height:9px;"></span></span></h6>
+
+
+
+<div class="formulario">
+
+<div class="campo">
+
+    <label for="fecha"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:111px;height:10px;"></span></span><font color="red"><b><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:6px;height:10px;"></span></span></b></font>
+    </label>
+
+    <input type="date" id="fecha" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;">
+
+</div>
+
+
+
+
+<div class="campo">
+
+    <label for="hora"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:110px;height:10px;"></span></span><font color="grey"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:298px;height:10px;"></span><br><span class="ts-sk-line" style="width:90px;height:10px;"></span></span></font></label>
+
+    <input type="time" id="hora" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;">
+
+</div>
+
+
+
+
+<div class="campo">
+
+    <label for="lugar"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:109px;height:10px;"></span></span><font color="red"><b><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:6px;height:10px;"></span></span></b></font>
+    </label>
+
+    <input type="text" id="lugar" autocomplete="off" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;">
+
+    
+
+</div>
+
+
+
+
+<div id="estado"></div>
+
+
+
+
+<glass-button id="calcular" material="clear">
+    <span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:70px;height:12px;"></span></span></span>
+</glass-button>
+
+</div><div id="circulo-aspecto" class="loading ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;"></div>
+
+</body></html>
